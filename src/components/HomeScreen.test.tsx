@@ -1,0 +1,173 @@
+// @vitest-environment happy-dom
+import { render } from "preact";
+import { act } from "preact/test-utils";
+import type { GameConfig } from "../models/gameConfig";
+import { HomeScreen } from "./HomeScreen";
+
+describe("HomeScreen", () => {
+  let container: HTMLDivElement;
+
+  beforeEach(() => {
+    container = document.createElement("div");
+    document.body.appendChild(container);
+  });
+
+  afterEach(() => {
+    render(null, container);
+    container.remove();
+  });
+
+  const getButtonByText = (text: string): HTMLButtonElement => {
+    const button = Array.from(container.querySelectorAll("button")).find((btn) =>
+      btn.textContent?.includes(text)
+    );
+    if (!button) {
+      throw new Error(`Button containing "${text}" not found`);
+    }
+    return button;
+  };
+
+  it("sets initial aria-pressed states based on config", () => {
+    const config: GameConfig = { numPlayers: 2, boardPreset: "standard" };
+    render(
+      <HomeScreen
+        config={config}
+        onChange={vi.fn()}
+        onStartGame={vi.fn()}
+      />,
+      container
+    );
+
+    expect(getButtonByText("2 Players").getAttribute("aria-pressed")).toBe(
+      "true"
+    );
+    expect(getButtonByText("3 Players").getAttribute("aria-pressed")).toBe(
+      "false"
+    );
+    expect(
+      getButtonByText("Standard (12×35)").getAttribute("aria-pressed")
+    ).toBe("true");
+    expect(
+      getButtonByText("Compact (18×17)").getAttribute("aria-pressed")
+    ).toBe("false");
+  });
+
+  it("reflects 3-player and compact config in aria-pressed states", () => {
+    const config: GameConfig = { numPlayers: 3, boardPreset: "compact" };
+    render(
+      <HomeScreen
+        config={config}
+        onChange={vi.fn()}
+        onStartGame={vi.fn()}
+      />,
+      container
+    );
+
+    expect(getButtonByText("2 Players").getAttribute("aria-pressed")).toBe(
+      "false"
+    );
+    expect(getButtonByText("3 Players").getAttribute("aria-pressed")).toBe(
+      "true"
+    );
+    expect(
+      getButtonByText("Standard (12×35)").getAttribute("aria-pressed")
+    ).toBe("false");
+    expect(
+      getButtonByText("Compact (18×17)").getAttribute("aria-pressed")
+    ).toBe("true");
+  });
+
+  it("calls onChange with numPlayers: 3 when 3 Players is clicked", () => {
+    const config: GameConfig = { numPlayers: 2, boardPreset: "standard" };
+    const onChange = vi.fn();
+    render(
+      <HomeScreen
+        config={config}
+        onChange={onChange}
+        onStartGame={vi.fn()}
+      />,
+      container
+    );
+
+    act(() => {
+      getButtonByText("3 Players").click();
+    });
+
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledWith({
+      numPlayers: 3,
+      boardPreset: config.boardPreset,
+    });
+  });
+
+  it("calls onChange with boardPreset: 'compact' when Compact (18×17) is clicked", () => {
+    const config: GameConfig = { numPlayers: 2, boardPreset: "standard" };
+    const onChange = vi.fn();
+    render(
+      <HomeScreen
+        config={config}
+        onChange={onChange}
+        onStartGame={vi.fn()}
+      />,
+      container
+    );
+
+    act(() => {
+      getButtonByText("Compact (18×17)").click();
+    });
+
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledWith({
+      numPlayers: config.numPlayers,
+      boardPreset: "compact",
+    });
+  });
+
+  it("calls onChange for 2 Players and Standard (12×35) when clicked", () => {
+    const config: GameConfig = { numPlayers: 3, boardPreset: "compact" };
+    const onChange = vi.fn();
+    render(
+      <HomeScreen
+        config={config}
+        onChange={onChange}
+        onStartGame={vi.fn()}
+      />,
+      container
+    );
+
+    act(() => {
+      getButtonByText("2 Players").click();
+    });
+    expect(onChange).toHaveBeenNthCalledWith(1, {
+      numPlayers: 2,
+      boardPreset: "compact",
+    });
+
+    act(() => {
+      getButtonByText("Standard (12×35)").click();
+    });
+    expect(onChange).toHaveBeenNthCalledWith(2, {
+      numPlayers: 3,
+      boardPreset: "standard",
+    });
+  });
+
+  it("calls onStartGame once when Start Game is clicked", () => {
+    const config: GameConfig = { numPlayers: 2, boardPreset: "standard" };
+    const onStartGame = vi.fn();
+    render(
+      <HomeScreen
+        config={config}
+        onChange={vi.fn()}
+        onStartGame={onStartGame}
+      />,
+      container
+    );
+
+    act(() => {
+      getButtonByText("Start Game").click();
+    });
+
+    expect(onStartGame).toHaveBeenCalledTimes(1);
+  });
+});
