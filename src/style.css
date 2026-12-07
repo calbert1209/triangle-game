@@ -389,11 +389,11 @@ use {
 }
 
 .home-card .option-btn.upward {
-  padding: 0 12px 24px;
+  padding: 48px 12px 24px;
 }
 
 .home-card .option-btn.downward {
-  padding: 24px 12px 0;
+  padding: 24px 12px 36px;
 }
 
 .home-card .option-btn svg {

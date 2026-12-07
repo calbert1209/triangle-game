@@ -51,9 +51,9 @@ describe("HomeScreen", () => {
     expect(threeBtn.classList.contains("downward")).toBe(true);
     expect(threeBtn.textContent).toBe("");
     expect(threeBtn.querySelectorAll(".player-triangle").length).toBe(3);
-    expect(threeBtn.querySelector(".player-triangle.red.upward")).not.toBeNull();
-    expect(threeBtn.querySelector(".player-triangle.blue.downward")).not.toBeNull();
-    expect(threeBtn.querySelector(".player-triangle.green.upward")).not.toBeNull();
+    expect(threeBtn.querySelector(".player-triangle.red.downward")).not.toBeNull();
+    expect(threeBtn.querySelector(".player-triangle.blue.upward")).not.toBeNull();
+    expect(threeBtn.querySelector(".player-triangle.green.downward")).not.toBeNull();
   });
 
   it("renders board size buttons as wireframe SVG silhouettes without text", () => {

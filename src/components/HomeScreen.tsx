@@ -56,9 +56,9 @@ export const HomeScreen = ({
             onClick={() => onChange({ ...config, numPlayers: 3 })}
           >
             <span class="player-triangles" aria-hidden="true">
-              <span class="player-triangle red upward" />
-              <span class="player-triangle blue downward" />
-              <span class="player-triangle green upward" />
+              <span class="player-triangle red downward" />
+              <span class="player-triangle blue upward" />
+              <span class="player-triangle green downward" />
             </span>
           </button>
         </div>
