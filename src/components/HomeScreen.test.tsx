@@ -18,14 +18,41 @@ describe("HomeScreen", () => {
   });
 
   const getButtonByText = (text: string): HTMLButtonElement => {
-    const button = Array.from(container.querySelectorAll("button")).find((btn) =>
-      btn.textContent?.includes(text)
+    const button = Array.from(container.querySelectorAll("button")).find(
+      (btn) =>
+        btn.getAttribute("aria-label") === text ||
+        btn.textContent?.includes(text),
     );
     if (!button) {
-      throw new Error(`Button containing "${text}" not found`);
+      throw new Error(`Button "${text}" not found`);
     }
     return button;
   };
+
+  it("renders player count buttons with triangles only and no text", () => {
+    const config: GameConfig = { numPlayers: 2, boardPreset: "standard" };
+    render(
+      <HomeScreen
+        config={config}
+        onChange={vi.fn()}
+        onStartGame={vi.fn()}
+      />,
+      container,
+    );
+
+    const twoBtn = getButtonByText("2 Players");
+    expect(twoBtn.textContent).toBe("");
+    expect(twoBtn.querySelectorAll(".player-triangle").length).toBe(2);
+    expect(twoBtn.querySelector(".player-triangle.red.upward")).not.toBeNull();
+    expect(twoBtn.querySelector(".player-triangle.blue.downward")).not.toBeNull();
+
+    const threeBtn = getButtonByText("3 Players");
+    expect(threeBtn.textContent).toBe("");
+    expect(threeBtn.querySelectorAll(".player-triangle").length).toBe(3);
+    expect(threeBtn.querySelector(".player-triangle.red.upward")).not.toBeNull();
+    expect(threeBtn.querySelector(".player-triangle.blue.downward")).not.toBeNull();
+    expect(threeBtn.querySelector(".player-triangle.green.upward")).not.toBeNull();
+  });
 
   it("sets initial aria-pressed states based on config", () => {
     const config: GameConfig = { numPlayers: 2, boardPreset: "standard" };

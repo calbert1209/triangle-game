@@ -385,6 +385,38 @@ use {
   opacity: 0.8;
 }
 
+.player-triangles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.option-btn[aria-pressed="true"] .player-triangles {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.9));
+}
+
+.player-triangle {
+  width: 30px;
+  height: 26px;
+  display: block;
+}
+
+.player-triangle + .player-triangle {
+  margin-left: -4px;
+}
+
+.player-triangle.red {
+  background: linear-gradient(135deg, var(--red-A200) 0%, var(--red-600) 100%);
+}
+
+.player-triangle.blue {
+  background: linear-gradient(135deg, var(--indigo-A400) 0%, var(--indigo-A700) 100%);
+}
+
+.player-triangle.green {
+  background: linear-gradient(135deg, #00d66f 0%, #00b85c 100%);
+}
+
 .start-btn {
   min-height: 48px;
   padding: 12px 28px;

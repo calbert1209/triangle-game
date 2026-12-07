@@ -34,20 +34,27 @@ export const HomeScreen = ({
           <button
             type="button"
             class="option-btn"
+            aria-label="2 Players"
             aria-pressed={config.numPlayers === 2 ? "true" : "false"}
             onClick={() => onChange({ ...config, numPlayers: 2 })}
           >
-            2 Players
-            <span class="option-sub">Red vs Blue</span>
+            <span class="player-triangles" aria-hidden="true">
+              <span class="player-triangle red upward" />
+              <span class="player-triangle blue downward" />
+            </span>
           </button>
           <button
             type="button"
             class="option-btn"
+            aria-label="3 Players"
             aria-pressed={config.numPlayers === 3 ? "true" : "false"}
             onClick={() => onChange({ ...config, numPlayers: 3 })}
           >
-            3 Players
-            <span class="option-sub">Red vs Blue vs Green</span>
+            <span class="player-triangles" aria-hidden="true">
+              <span class="player-triangle red upward" />
+              <span class="player-triangle blue downward" />
+              <span class="player-triangle green upward" />
+            </span>
           </button>
         </div>
       </div>

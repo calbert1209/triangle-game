@@ -66,10 +66,9 @@ describe("TriangleGameApp", () => {
       render(<TriangleGameApp />, container);
     });
 
-    const buttons = Array.from(container.querySelectorAll("button"));
-    const threePlayersBtn = buttons.find((btn) =>
-      btn.textContent?.includes("3 Players"),
-    );
+    const threePlayersBtn = container.querySelector(
+      'button[aria-label="3 Players"]',
+    ) as HTMLButtonElement;
     const startBtn = container.querySelector(".start-btn") as HTMLButtonElement;
 
     expect(threePlayersBtn).toBeDefined();
@@ -109,10 +108,10 @@ describe("TriangleGameApp", () => {
     expect(container.querySelector(".home-card")).not.toBeNull();
     expect(container.querySelector("#svgBox")).toBeNull();
 
+    const threePlayersBtn = container.querySelector(
+      'button[aria-label="3 Players"]',
+    ) as HTMLButtonElement;
     const buttons = Array.from(container.querySelectorAll("button"));
-    const threePlayersBtn = buttons.find((btn) =>
-      btn.textContent?.includes("3 Players"),
-    );
     const compactBtn = buttons.find((btn) =>
       btn.textContent?.includes("Compact (18×17)"),
     );
