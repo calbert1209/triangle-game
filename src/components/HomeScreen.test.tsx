@@ -68,12 +68,12 @@ describe("HomeScreen", () => {
     );
 
     const standardBtn = getButtonByText("Standard (12×35)");
-    expect(standardBtn.classList.contains("upward")).toBe(true);
+    expect(standardBtn.classList.contains("downward")).toBe(true);
     expect(standardBtn.textContent).toBe("");
     expect(standardBtn.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
 
     const compactBtn = getButtonByText("Compact (18×17)");
-    expect(compactBtn.classList.contains("downward")).toBe(true);
+    expect(compactBtn.classList.contains("upward")).toBe(true);
     expect(compactBtn.textContent).toBe("");
     expect(compactBtn.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
   });

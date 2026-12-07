@@ -22,15 +22,7 @@ export const HomeScreen = ({
   return (
     <main class="home-card">
       <h1 class="home-title">Hikuidori</h1>
-      <p class="home-rules">
-        Roll the die and stage that many triangles on your turn. Completely
-        surround empty regions with your color to capture them automatically.
-      </p>
-
       <div class="option-group">
-        <span class="option-label" id="players-label">
-          Players
-        </span>
         <div
           class="option-buttons"
           role="group"
@@ -65,9 +57,6 @@ export const HomeScreen = ({
       </div>
 
       <div class="option-group">
-        <span class="option-label" id="board-size-label">
-          Board Size
-        </span>
         <div
           class="option-buttons"
           role="group"
@@ -75,7 +64,7 @@ export const HomeScreen = ({
         >
           <button
             type="button"
-            class="option-btn upward"
+            class="option-btn downward"
             aria-label="Standard (12×35)"
             aria-pressed={config.boardPreset === "standard" ? "true" : "false"}
             onClick={() => onChange({ ...config, boardPreset: "standard" })}
@@ -84,7 +73,7 @@ export const HomeScreen = ({
           </button>
           <button
             type="button"
-            class="option-btn downward"
+            class="option-btn upward"
             aria-label="Compact (18×17)"
             aria-pressed={config.boardPreset === "compact" ? "true" : "false"}
             onClick={() => onChange({ ...config, boardPreset: "compact" })}
