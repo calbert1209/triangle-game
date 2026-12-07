@@ -1,8 +1,14 @@
 import { createTriangleGame } from "../models/Game";
-import { useMemo } from "preact/hooks";
+import { useCallback, useMemo, useState } from "preact/hooks";
 import { Client } from "boardgame.io/react";
 import { GameSurface } from "./GameSurface";
-import { DIMENSIONS, MOBILE_DIMENSIONS } from "../models/constants";
+import {
+  GameConfig,
+  getBoardDimensions,
+  getInitialGameConfig,
+} from "../models/gameConfig";
+import { HomeScreen } from "./HomeScreen";
+import { AppNavigationContextProvider } from "./AppNavigationContext";
 
 const createClient = (numPlayers: number, rows: number, cols: number) => {
   return Client({
@@ -13,13 +19,46 @@ const createClient = (numPlayers: number, rows: number, cols: number) => {
 };
 
 export const TriangleGameApp = () => {
-  const Client = useMemo(() => {
-    const params = new URLSearchParams(window.location.search);
-    const numPlayers = params.get("players") === "3" ? 3 : 2;
-    const isMobile = params.get("mobile") === "true";
-    const [rows, cols] = isMobile ? MOBILE_DIMENSIONS : DIMENSIONS;
-    return createClient(numPlayers, rows, cols);
-  }, [window.location.search]);
+  const [config, setConfig] = useState<GameConfig>(() =>
+    getInitialGameConfig(window.location.search, window.innerWidth),
+  );
+  const [screen, setScreen] = useState<"home" | "game">("home");
+  const [matchId, setMatchId] = useState(0);
 
-  return <Client />;
+  const GameClient = useMemo(() => {
+    const [rows, cols] = getBoardDimensions(config.boardPreset);
+    return createClient(config.numPlayers, rows, cols);
+  }, [config.numPlayers, config.boardPreset, matchId]);
+
+  const handleStartGame = useCallback(() => {
+    setMatchId((id) => id + 1);
+    setScreen("game");
+  }, []);
+
+  const handlePlayAgain = useCallback(() => {
+    setMatchId((id) => id + 1);
+  }, []);
+
+  const handleReturnHome = useCallback(() => {
+    setScreen("home");
+  }, []);
+
+  if (screen === "home") {
+    return (
+      <HomeScreen
+        config={config}
+        onChange={setConfig}
+        onStartGame={handleStartGame}
+      />
+    );
+  }
+
+  return (
+    <AppNavigationContextProvider
+      onReturnHome={handleReturnHome}
+      onPlayAgain={handlePlayAgain}
+    >
+      <GameClient key={matchId} />
+    </AppNavigationContextProvider>
+  );
 };
