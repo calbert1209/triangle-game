@@ -1,4 +1,5 @@
 import type { GameConfig } from "../models/gameConfig";
+import hikuidoriLogo from "../assets/hikuidori-logo.jpg";
 import {
   CheckMarkIcon,
   CompactBoardIcon,
@@ -21,7 +22,9 @@ export const HomeScreen = ({
 }: HomeScreenProps) => {
   return (
     <main class="home-card">
-      <h1 class="home-title">Hikuidori</h1>
+      <h1 class="home-title">
+        <img src={hikuidoriLogo} alt="Hikuidori" class="home-logo" />
+      </h1>
       <div class="option-group">
         <div
           class="option-buttons"

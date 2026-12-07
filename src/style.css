@@ -314,9 +314,17 @@ use {
 }
 
 .home-title {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #2c3e50;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.home-logo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
 }
 
 .home-rules {

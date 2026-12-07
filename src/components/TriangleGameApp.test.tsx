@@ -57,7 +57,9 @@ describe("TriangleGameApp", () => {
     });
 
     expect(container.querySelector(".home-card")).not.toBeNull();
-    expect(container.querySelector("h1")?.textContent).toBe("Hikuidori");
+    expect(container.querySelector("h1 img")?.getAttribute("alt")).toBe(
+      "Hikuidori",
+    );
     expect(container.querySelector("#svgBox")).toBeNull();
   });
 
