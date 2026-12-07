@@ -378,6 +378,7 @@ use {
 
 .home-card .option-btn {
   flex: 0 0 auto;
+  flex-direction: row;
   min-width: 0;
   width: 148px;
   height: 128px;
@@ -388,11 +389,21 @@ use {
 }
 
 .home-card .option-btn.upward {
-  padding: 0 12px 14px;
+  padding: 0 12px 24px;
 }
 
 .home-card .option-btn.downward {
-  padding: 14px 12px 0;
+  padding: 24px 12px 0;
+}
+
+.home-card .option-btn svg {
+  width: auto;
+  height: 24px;
+}
+
+.home-card .player-triangle {
+  width: 24px;
+  height: 21px;
 }
 
 .home-card .option-btn:not([aria-pressed="true"]):hover {
