@@ -54,6 +54,26 @@ describe("HomeScreen", () => {
     expect(threeBtn.querySelector(".player-triangle.green.upward")).not.toBeNull();
   });
 
+  it("renders board size buttons as wireframe SVG silhouettes without text", () => {
+    const config: GameConfig = { numPlayers: 2, boardPreset: "standard" };
+    render(
+      <HomeScreen
+        config={config}
+        onChange={vi.fn()}
+        onStartGame={vi.fn()}
+      />,
+      container,
+    );
+
+    const standardBtn = getButtonByText("Standard (12×35)");
+    expect(standardBtn.textContent).toBe("");
+    expect(standardBtn.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+
+    const compactBtn = getButtonByText("Compact (18×17)");
+    expect(compactBtn.textContent).toBe("");
+    expect(compactBtn.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+  });
+
   it("sets initial aria-pressed states based on config", () => {
     const config: GameConfig = { numPlayers: 2, boardPreset: "standard" };
     render(

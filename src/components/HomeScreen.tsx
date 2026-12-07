@@ -1,4 +1,5 @@
 import type { GameConfig } from "../models/gameConfig";
+import { CompactBoardIcon, StandardBoardIcon } from "./Icons";
 
 export interface HomeScreenProps {
   config: GameConfig;
@@ -71,18 +72,20 @@ export const HomeScreen = ({
           <button
             type="button"
             class="option-btn"
+            aria-label="Standard (12×35)"
             aria-pressed={config.boardPreset === "standard" ? "true" : "false"}
             onClick={() => onChange({ ...config, boardPreset: "standard" })}
           >
-            Standard (12×35)
+            <StandardBoardIcon />
           </button>
           <button
             type="button"
             class="option-btn"
+            aria-label="Compact (18×17)"
             aria-pressed={config.boardPreset === "compact" ? "true" : "false"}
             onClick={() => onChange({ ...config, boardPreset: "compact" })}
           >
-            Compact (18×17)
+            <CompactBoardIcon />
           </button>
         </div>
       </div>

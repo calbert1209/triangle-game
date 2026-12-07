@@ -111,10 +111,9 @@ describe("TriangleGameApp", () => {
     const threePlayersBtn = container.querySelector(
       'button[aria-label="3 Players"]',
     ) as HTMLButtonElement;
-    const buttons = Array.from(container.querySelectorAll("button"));
-    const compactBtn = buttons.find((btn) =>
-      btn.textContent?.includes("Compact (18×17)"),
-    );
+    const compactBtn = container.querySelector(
+      'button[aria-label="Compact (18×17)"]',
+    ) as HTMLButtonElement;
 
     expect(threePlayersBtn?.getAttribute("aria-pressed")).toBe("true");
     expect(compactBtn?.getAttribute("aria-pressed")).toBe("true");

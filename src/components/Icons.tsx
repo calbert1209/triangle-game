@@ -62,3 +62,45 @@ export const HomeIcon = () => (
     <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
   </svg>
 );
+
+export const StandardBoardIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 56 30"
+    width="56"
+    height="30"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <polygon
+      points="5,2 51,2 54,8 54,22 51,28 5,28 2,22 2,8"
+      fill="currentColor"
+      fill-opacity="0.08"
+    />
+    <polygon points="28,9 21,21 35,21" stroke-width="1.75" />
+  </svg>
+);
+
+export const CompactBoardIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 28 34"
+    width="28"
+    height="34"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <polygon
+      points="5,2 23,2 26,8 26,26 23,32 5,32 2,26 2,8"
+      fill="currentColor"
+      fill-opacity="0.08"
+    />
+    <polygon points="14,11 8,23 20,23" stroke-width="1.75" />
+  </svg>
+);
