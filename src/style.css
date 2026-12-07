@@ -297,3 +297,200 @@ use {
   /* transition: all 0.15s ease;
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1)); */
 }
+
+.home-card {
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+  flex-direction: column;
+  max-height: none;
+  overflow: visible;
+  padding: 32px 28px;
+  gap: 20px;
+  text-align: center;
+  background: var(--gray-50);
+  clip-path: var(--bevel-polygon);
+  box-shadow: var(--box-shadow);
+}
+
+.home-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.home-rules {
+  color: var(--gray-700);
+  line-height: 1.5;
+  max-width: 44ch;
+}
+
+.option-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.option-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gray-700);
+}
+
+.option-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.option-btn {
+  flex: 1;
+  min-width: 150px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 2px solid var(--gray-300);
+  background: var(--gray-100);
+  color: #2c3e50;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: all 0.2s ease;
+}
+
+.option-btn:hover {
+  border-color: var(--gray-400);
+  background: var(--gray-200);
+}
+
+.option-btn.active,
+.option-btn[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--indigo-A400), var(--indigo-A700));
+  border-color: var(--indigo-A700);
+  color: white;
+}
+
+.option-sub {
+  font-size: 0.78rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.start-btn {
+  min-height: 48px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--red-A200), var(--red-600));
+  color: white;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.start-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.start-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+#homeBtn {
+  width: 56px;
+  height: 52px;
+  background: linear-gradient(135deg, var(--gray-300), var(--gray-400));
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 12px var(--gray-900);
+  transition: all 0.2s ease;
+  color: var(--gray-900);
+}
+
+#homeBtn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.confirm-leave {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 8px 14px;
+  background: var(--red-50);
+  border: 1px solid var(--red-200);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.confirm-leave-btn {
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: none;
+  background: var(--red-600);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.confirm-cancel-btn {
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--gray-400);
+  background: white;
+  color: #2c3e50;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gameover-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.gameover-result {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.gameover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.option-btn:focus-visible,
+.start-btn:focus-visible,
+#homeBtn:focus-visible,
+.confirm-leave button:focus-visible {
+  outline: 3px solid var(--indigo-A700);
+  outline-offset: 2px;
+}
