@@ -11,15 +11,13 @@ export const GameBoard = () => {
 
   const edgeCells = useMemo(() => {
     return findEdgeCells(G.boardRows, G.boardCols);
-    // TODO: deal with dynamic board size
-  }, []);
+  }, [G.boardRows, G.boardCols]);
 
   const onClick = useCallback((id: TriangleId) => {
     if (edgeCells.has(id)) return;
 
     moves.pickCell(id);
-    // TODO: deal with changes to edgeCells.
-  }, []);
+  }, [edgeCells, moves.pickCell]);
 
   const getFill = useCallback(
     (id: TriangleId) => {
@@ -28,7 +26,7 @@ export const GameBoard = () => {
       }
       return getCellColorHex(G, ctx, id);
     },
-    [G, ctx],
+    [edgeCells, G, ctx],
   );
 
   const newViewBox = useMemo(() => {
@@ -41,8 +39,7 @@ export const GameBoard = () => {
     const width = maxX - minX;
     const height = maxY - minY;
     return `${minX} ${minY} ${width} ${height}`;
-    // TODO: deal with dynamic board size
-  }, []);
+  }, [G.boardRows, G.boardCols]);
 
   return (
     <svg
@@ -59,6 +56,7 @@ export const GameBoard = () => {
         .filter((triangle) => !edgeCells.has(triangle.id))
         .map((triangle) => (
           <Cell
+            key={triangle.id}
             triangle={triangle}
             fill={getFill(triangle.id)}
             onClick={onClick}

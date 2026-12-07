@@ -21,7 +21,7 @@ export const GameContextProvider = ({
           return createTriangle(row, col, props.G.boardRows, props.G.boardCols);
         }),
       ),
-    [],
+    [props.G.boardRows, props.G.boardCols],
   );
   return (
     <GameContext.Provider value={{ ...props, triangles }}>
