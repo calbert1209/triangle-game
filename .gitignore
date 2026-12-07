@@ -39,3 +39,6 @@ __pycache__/
 
 # Environment files
 .env
+
+# agent files
+.agent/
