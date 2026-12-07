@@ -440,19 +440,21 @@ use {
 #startBtn {
   width: 60px;
   height: 52px;
-  background: linear-gradient(135deg, var(--gray-300), var(--gray-400));
+  background: var(--gray-100);
   border: none;
   cursor: pointer;
   display: flex;
   justify-content: center;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
   padding: 0;
   padding-bottom: 6px;
   color: var(--red-600);
+  filter: drop-shadow(0 0 1px var(--gray-300));
 }
 
 #startBtn:hover {
-  background: linear-gradient(135deg, var(--gray-200), var(--gray-300));
+  background: var(--gray-200);
+  filter: drop-shadow(0 0 1px var(--gray-400));
 }
 
 #startBtn svg {
