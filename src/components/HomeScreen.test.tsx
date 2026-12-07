@@ -211,8 +211,14 @@ describe("HomeScreen", () => {
       container
     );
 
+    const startBtn = getButtonByText("Start Game");
+    expect(startBtn.id).toBe("startBtn");
+    expect(startBtn.classList.contains("upward")).toBe(true);
+    expect(startBtn.textContent).toBe("");
+    expect(startBtn.querySelector("svg")).not.toBeNull();
+
     act(() => {
-      getButtonByText("Start Game").click();
+      startBtn.click();
     });
 
     expect(onStartGame).toHaveBeenCalledTimes(1);

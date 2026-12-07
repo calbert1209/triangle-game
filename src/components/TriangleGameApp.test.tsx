@@ -69,7 +69,7 @@ describe("TriangleGameApp", () => {
     const threePlayersBtn = container.querySelector(
       'button[aria-label="3 Players"]',
     ) as HTMLButtonElement;
-    const startBtn = container.querySelector(".start-btn") as HTMLButtonElement;
+    const startBtn = container.querySelector('button[aria-label="Start Game"]') as HTMLButtonElement;
 
     expect(threePlayersBtn).toBeDefined();
     expect(startBtn).not.toBeNull();
@@ -118,7 +118,7 @@ describe("TriangleGameApp", () => {
     expect(threePlayersBtn?.getAttribute("aria-pressed")).toBe("true");
     expect(compactBtn?.getAttribute("aria-pressed")).toBe("true");
 
-    const startBtn = container.querySelector(".start-btn") as HTMLButtonElement;
+    const startBtn = container.querySelector('button[aria-label="Start Game"]') as HTMLButtonElement;
     act(() => {
       startBtn.click();
     });

@@ -1,5 +1,9 @@
 import type { GameConfig } from "../models/gameConfig";
-import { CompactBoardIcon, StandardBoardIcon } from "./Icons";
+import {
+  CheckMarkIcon,
+  CompactBoardIcon,
+  StandardBoardIcon,
+} from "./Icons";
 
 export interface HomeScreenProps {
   config: GameConfig;
@@ -90,8 +94,14 @@ export const HomeScreen = ({
         </div>
       </div>
 
-      <button type="button" class="start-btn" onClick={onStartGame}>
-        Start Game
+      <button
+        id="startBtn"
+        type="button"
+        class="upward"
+        aria-label="Start Game"
+        onClick={onStartGame}
+      >
+        <CheckMarkIcon />
       </button>
     </main>
   );
