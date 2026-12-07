@@ -35,6 +35,7 @@ export const GameHeader = () => {
         <button
           id="homeBtn"
           type="button"
+          className="downward"
           aria-label="Home"
           onClick={handleHomeClick}
         >

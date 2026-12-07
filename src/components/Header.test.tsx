@@ -85,6 +85,7 @@ describe("GameHeader", () => {
 
     const homeBtn = container.querySelector<HTMLButtonElement>("#homeBtn");
     expect(homeBtn).not.toBeNull();
+    expect(homeBtn!.classList.contains("downward")).toBe(true);
 
     act(() => {
       homeBtn!.click();
@@ -103,6 +104,7 @@ describe("GameHeader", () => {
 
     const homeBtn = container.querySelector<HTMLButtonElement>("#homeBtn");
     expect(homeBtn).not.toBeNull();
+    expect(homeBtn!.classList.contains("downward")).toBe(true);
 
     act(() => {
       homeBtn!.click();
@@ -166,6 +168,7 @@ describe("GameHeader", () => {
 
     const homeBtn = container.querySelector<HTMLButtonElement>("#homeBtn");
     expect(homeBtn).not.toBeNull();
+    expect(homeBtn!.classList.contains("downward")).toBe(true);
 
     act(() => {
       homeBtn!.click();
