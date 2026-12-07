@@ -438,28 +438,22 @@ use {
 }
 
 #startBtn {
-  width: 60px;
-  height: 52px;
-  background: var(--gray-100);
-  border: none;
-  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.start-triangle {
+  width: 40px;
+  height: 35px;
+  background: linear-gradient(135deg, var(--gray-300), var(--gray-400));
   display: flex;
   justify-content: center;
-  transition: all 0.2s ease;
-  padding: 0;
-  padding-bottom: 6px;
+  padding-bottom: 4px;
   color: var(--red-600);
-  filter: drop-shadow(0 0 1px var(--gray-300));
 }
 
-#startBtn:hover {
-  background: var(--gray-200);
-  filter: drop-shadow(0 0 1px var(--gray-400));
-}
-
-#startBtn svg {
-  width: 24px;
-  height: 24px;
+.start-triangle svg {
+  width: 18px;
+  height: 18px;
 }
 
 #homeBtn {

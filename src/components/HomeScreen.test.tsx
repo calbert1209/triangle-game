@@ -213,7 +213,8 @@ describe("HomeScreen", () => {
 
     const startBtn = getButtonByText("Start Game");
     expect(startBtn.id).toBe("startBtn");
-    expect(startBtn.classList.contains("upward")).toBe(true);
+    expect(startBtn.classList.contains("option-btn")).toBe(true);
+    expect(startBtn.querySelector(".start-triangle.upward")).not.toBeNull();
     expect(startBtn.textContent).toBe("");
     expect(startBtn.querySelector("svg")).not.toBeNull();
 

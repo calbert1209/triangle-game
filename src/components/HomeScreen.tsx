@@ -97,11 +97,13 @@ export const HomeScreen = ({
       <button
         id="startBtn"
         type="button"
-        class="upward"
+        class="option-btn"
         aria-label="Start Game"
         onClick={onStartGame}
       >
-        <CheckMarkIcon />
+        <span class="start-triangle upward" aria-hidden="true">
+          <CheckMarkIcon />
+        </span>
       </button>
     </main>
   );
