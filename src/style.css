@@ -372,6 +372,33 @@ use {
   background: var(--gray-200);
 }
 
+.home-card .option-buttons {
+  gap: 0;
+}
+
+.home-card .option-btn {
+  flex: 0 0 auto;
+  min-width: 0;
+  width: 148px;
+  height: 128px;
+  border: none;
+  border-radius: 0;
+  background: linear-gradient(135deg, var(--gray-300), var(--gray-400));
+  color: #2c3e50;
+}
+
+.home-card .option-btn.upward {
+  padding: 0 12px 14px;
+}
+
+.home-card .option-btn.downward {
+  padding: 14px 12px 0;
+}
+
+.home-card .option-btn:not([aria-pressed="true"]):hover {
+  background: linear-gradient(135deg, var(--gray-200), var(--gray-300));
+}
+
 .option-btn.active,
 .option-btn[aria-pressed="true"] {
   background: linear-gradient(135deg, #2c3e50, #1e293b);
@@ -438,22 +465,26 @@ use {
 }
 
 #startBtn {
-  flex: 0 0 auto;
-}
-
-.start-triangle {
-  width: 40px;
-  height: 35px;
+  width: 60px;
+  height: 52px;
   background: linear-gradient(135deg, var(--gray-300), var(--gray-400));
+  border: none;
+  cursor: pointer;
   display: flex;
   justify-content: center;
-  padding-bottom: 4px;
+  transition: all 0.3s ease;
+  padding: 0;
+  padding-bottom: 6px;
   color: var(--red-600);
 }
 
-.start-triangle svg {
-  width: 18px;
-  height: 18px;
+#startBtn:hover {
+  background: linear-gradient(135deg, var(--gray-200), var(--gray-300));
+}
+
+#startBtn svg {
+  width: 24px;
+  height: 24px;
 }
 
 #homeBtn {

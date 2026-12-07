@@ -38,7 +38,7 @@ export const HomeScreen = ({
         >
           <button
             type="button"
-            class="option-btn"
+            class="option-btn upward"
             aria-label="2 Players"
             aria-pressed={config.numPlayers === 2 ? "true" : "false"}
             onClick={() => onChange({ ...config, numPlayers: 2 })}
@@ -50,7 +50,7 @@ export const HomeScreen = ({
           </button>
           <button
             type="button"
-            class="option-btn"
+            class="option-btn downward"
             aria-label="3 Players"
             aria-pressed={config.numPlayers === 3 ? "true" : "false"}
             onClick={() => onChange({ ...config, numPlayers: 3 })}
@@ -75,7 +75,7 @@ export const HomeScreen = ({
         >
           <button
             type="button"
-            class="option-btn"
+            class="option-btn upward"
             aria-label="Standard (12×35)"
             aria-pressed={config.boardPreset === "standard" ? "true" : "false"}
             onClick={() => onChange({ ...config, boardPreset: "standard" })}
@@ -84,7 +84,7 @@ export const HomeScreen = ({
           </button>
           <button
             type="button"
-            class="option-btn"
+            class="option-btn downward"
             aria-label="Compact (18×17)"
             aria-pressed={config.boardPreset === "compact" ? "true" : "false"}
             onClick={() => onChange({ ...config, boardPreset: "compact" })}
@@ -97,13 +97,11 @@ export const HomeScreen = ({
       <button
         id="startBtn"
         type="button"
-        class="option-btn"
+        class="upward"
         aria-label="Start Game"
         onClick={onStartGame}
       >
-        <span class="start-triangle upward" aria-hidden="true">
-          <CheckMarkIcon />
-        </span>
+        <CheckMarkIcon />
       </button>
     </main>
   );

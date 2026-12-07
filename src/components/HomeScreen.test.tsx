@@ -41,12 +41,14 @@ describe("HomeScreen", () => {
     );
 
     const twoBtn = getButtonByText("2 Players");
+    expect(twoBtn.classList.contains("upward")).toBe(true);
     expect(twoBtn.textContent).toBe("");
     expect(twoBtn.querySelectorAll(".player-triangle").length).toBe(2);
     expect(twoBtn.querySelector(".player-triangle.red.upward")).not.toBeNull();
     expect(twoBtn.querySelector(".player-triangle.blue.downward")).not.toBeNull();
 
     const threeBtn = getButtonByText("3 Players");
+    expect(threeBtn.classList.contains("downward")).toBe(true);
     expect(threeBtn.textContent).toBe("");
     expect(threeBtn.querySelectorAll(".player-triangle").length).toBe(3);
     expect(threeBtn.querySelector(".player-triangle.red.upward")).not.toBeNull();
@@ -66,10 +68,12 @@ describe("HomeScreen", () => {
     );
 
     const standardBtn = getButtonByText("Standard (12×35)");
+    expect(standardBtn.classList.contains("upward")).toBe(true);
     expect(standardBtn.textContent).toBe("");
     expect(standardBtn.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
 
     const compactBtn = getButtonByText("Compact (18×17)");
+    expect(compactBtn.classList.contains("downward")).toBe(true);
     expect(compactBtn.textContent).toBe("");
     expect(compactBtn.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
   });
@@ -213,8 +217,7 @@ describe("HomeScreen", () => {
 
     const startBtn = getButtonByText("Start Game");
     expect(startBtn.id).toBe("startBtn");
-    expect(startBtn.classList.contains("option-btn")).toBe(true);
-    expect(startBtn.querySelector(".start-triangle.upward")).not.toBeNull();
+    expect(startBtn.classList.contains("upward")).toBe(true);
     expect(startBtn.textContent).toBe("");
     expect(startBtn.querySelector("svg")).not.toBeNull();
 
