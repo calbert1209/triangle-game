@@ -374,8 +374,8 @@ use {
 
 .option-btn.active,
 .option-btn[aria-pressed="true"] {
-  background: linear-gradient(135deg, var(--indigo-A400), var(--indigo-A700));
-  border-color: var(--indigo-A700);
+  background: linear-gradient(135deg, #2c3e50, #1e293b);
+  border-color: #1e293b;
   color: white;
 }
 
@@ -389,10 +389,6 @@ use {
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.option-btn[aria-pressed="true"] .player-triangles {
-  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.9));
 }
 
 .player-triangle {
