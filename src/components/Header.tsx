@@ -1,9 +1,23 @@
-import { useMemo } from "preact/hooks";
-import { DiceIcon, UndoIcon, CheckMarkIcon } from "./Icons";
+import { useMemo, useState } from "preact/hooks";
+import { DiceIcon, UndoIcon, CheckMarkIcon, HomeIcon } from "./Icons";
 import { useGameContext } from "./GameContext";
+import { useAppNavigation } from "./AppNavigationContext";
 
 export const GameHeader = () => {
   const { G, ctx, moves } = useGameContext();
+  const { onReturnHome } = useAppNavigation();
+  const [confirmingLeave, setConfirmingLeave] = useState(false);
+
+  const hasProgress =
+    Object.keys(G.capturedCells).length > 0 || G.stagedCells.length > 0;
+
+  const handleHomeClick = () => {
+    if (!hasProgress || ctx.gameover !== undefined) {
+      onReturnHome();
+    } else {
+      setConfirmingLeave(true);
+    }
+  };
 
   const counts = useMemo(() => {
     const [red, blue, green] = Object.values(G.capturedCells).reduce(
@@ -16,37 +30,66 @@ export const GameHeader = () => {
     return { red, blue, green };
   }, [G.capturedCells]);
   return (
-    <div class="row">
-      <div className="counts">
-        <div className="counter redCount upward">{counts.red}</div>
-        <div className="counter blueCount downward">{counts.blue}</div>
-        <div
-          className="counter greenCount upward"
-          data-hidden={ctx.numPlayers === 2}
+    <>
+      <div class="row">
+        <button
+          id="homeBtn"
+          type="button"
+          aria-label="Home"
+          onClick={handleHomeClick}
         >
-          {counts.green}
-        </div>
-      </div>
-      {ctx.activePlayers[ctx.currentPlayer] === "roll" ? (
-        <div id="actionBtns">
-          <button id="rollBtn" className="downward" onClick={moves.rollDice}>
-            <DiceIcon />
-          </button>
-        </div>
-      ) : null}
-      {ctx.activePlayers[ctx.currentPlayer] === "pick" ? (
-        <div id="actionBtns">
-          <button
-            id="undoBtn"
-            className="downward"
-            onClick={moves.revertPickCells}
+          <HomeIcon />
+        </button>
+        <div className="counts">
+          <div className="counter redCount upward">{counts.red}</div>
+          <div className="counter blueCount downward">{counts.blue}</div>
+          <div
+            className="counter greenCount upward"
+            data-hidden={ctx.numPlayers === 2}
           >
-            <UndoIcon />
+            {counts.green}
+          </div>
+        </div>
+        {ctx.activePlayers?.[ctx.currentPlayer] === "roll" ? (
+          <div id="actionBtns">
+            <button id="rollBtn" className="downward" onClick={moves.rollDice}>
+              <DiceIcon />
+            </button>
+          </div>
+        ) : null}
+        {ctx.activePlayers?.[ctx.currentPlayer] === "pick" ? (
+          <div id="actionBtns">
+            <button
+              id="undoBtn"
+              className="downward"
+              onClick={moves.revertPickCells}
+            >
+              <UndoIcon />
+            </button>
+            <CaptureButton onClick={moves.captureCells} />
+          </div>
+        ) : null}
+      </div>
+      {confirmingLeave && ctx.gameover === undefined ? (
+        <div class="confirm-leave" role="alert">
+          <span>Leave current game?</span>
+          <button
+            type="button"
+            class="confirm-leave-btn"
+            onClick={onReturnHome}
+          >
+            Leave
           </button>
-          <CaptureButton onClick={moves.captureCells} />
+          <button
+            type="button"
+            class="confirm-cancel-btn"
+            onClick={() => setConfirmingLeave(false)}
+          >
+            Cancel
+          </button>
         </div>
       ) : null}
-    </div>
+    </>
   );
 };
 
