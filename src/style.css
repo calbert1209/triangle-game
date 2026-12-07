@@ -322,8 +322,7 @@ use {
 .home-logo {
   width: 140px;
   height: 140px;
-  border-radius: 50%;
-  object-fit: cover;
+  clip-path: var(--upward-triangle);
   display: block;
 }
 
